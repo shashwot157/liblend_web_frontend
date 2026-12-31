@@ -1,18 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { RegisterDto } from "@/lib/dto/register.dto";
 import Field from "./Field";
 
 export default function RegisterForm() {
+  const router = useRouter();
   const { register, handleSubmit, formState: { errors, isSubmitting } } =
     useForm<RegisterDto>({ resolver: classValidatorResolver(RegisterDto) });
 
-  // Runs only after validation passes
   function onSubmit() {
-    alert("Ready to send to backend");
+    router.push("/dashboard");
   }
 
   return (
